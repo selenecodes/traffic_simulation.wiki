@@ -22,6 +22,10 @@ public  int  carsFinishedTrack  =  0;
 <hr>
 
 Public options available in the unity editor
+- `carPrefab`: The car object to use in this scene
+- `carCount`: The amount of cars to spawn in the simulation
+- `maxSpeed`: The maximum allowed road speed
+
 ```c#
 public GameObject carPrefab;
 public int carCount = 10;
