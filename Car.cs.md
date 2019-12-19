@@ -7,28 +7,20 @@ Create an agent and set it up for Proximal Policy Optimization
 **Source Code:** [From Github with :heart: - Car.cs](https://github.com/selenecodes/traffic_simulation/blob/master/Assets/Scripts/Car.cs)
 
 ## Class variables
+`lane`: The lane the car is assigned at the start of the game.
+> (for later multi-lane support)
+
 ```c#
 [System.NonSerialized]
 public  int  lane;
 ```
 <hr>
+Private class properties
 
 ```c#
 private RigidBody rb;
-```
-<hr>
-
-```c#
 private Road road;
-```
-<hr>
-
-```c#
 private double initialSpeed;
-```
-<hr>
-
-```c#
 private bool finishedCourse = false;
 ```
 <hr>
