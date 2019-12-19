@@ -56,6 +56,7 @@ void  Start()
 </details>
 
 ---
+
 ### `void logCarSpeed()`
 Log the car speed by adding it to an array on `Road`
 
@@ -69,10 +70,10 @@ void logCarSpeed() {
 }
 ```
 </details>
+
 ---
 
 ### `void FixedUpdate()`
-
 Frame-rate independent  [MonoBehaviour.FixedUpdate](https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html)  message for physics calculations.
 [MonoBehaviour.FixedUpdate](https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html)  has the frequency of the physics system;
 
@@ -114,6 +115,97 @@ void  FixedUpdate()
 			this.rb.velocity = initialVelocity;
 		}
 	}
+}
+```
+</details>
+ 
+---
+
+### `getClosestCarDistance()`
+This function gets the distance between the current car and the car in front of our current car (if there is a car in front of it at all)
+
+<details class="source"><summary>Source code</summary>
+
+```c#
+float getClosestCarDistance() {
+	GameObject[] cars = GameObject.FindGameObjectsWithTag("car");
+	float minDistance = -1F;
+
+	foreach (GameObject car in cars)
+	{
+
+		Car otherCarObject = car.GetComponent<Car>();
+		Vector3 otherCar = car.transform.position;
+		Vector3 thisCar = this.rb.transform.position;
+		
+		float angle = Vector3.Angle(thisCar, otherCar);
+
+		if (thisCar.x > otherCar.x && this.lane == otherCarObject.lane) {
+			float distance = System.Math.Abs(otherCar.x - thisCar.x);
+
+			if (minDistance == -1F){
+				minDistance = distance;
+			} else if (distance < minDistance) {
+				minDistance = distance;
+			}
+		}
+	}
+	return minDistance;
+}
+
+```
+</details>
+
+---
+
+### `double CalculateInitialSpeed(int max)`
+This function picks the starting (initial) speed for the `Car`
+
+<details class="source"><summary>Source code</summary>
+
+```c#
+double CalculateInitialSpeed(int max) {
+	int std = this.road.std; 
+	int averageSpeed = max - std; 
+	int minSpeed = max - (std * 2); 
+
+	System.Random rand = new System.Random();
+
+	double u1 = 1.0 - rand.NextDouble();
+	double u2 = 1.0 - rand.NextDouble();
+	double randStdNormal = System.Math.Sqrt(-2.0 * System.Math.Log(u1)) * System.Math.Sin(2.0 * System.Math.PI * u2);
+
+	double randNormal = averageSpeed + std * randStdNormal;
+
+	if (randNormal > max) {
+		return max;
+	} else if (randNormal < minSpeed) {
+		return minSpeed;
+	} else {
+		return randNormal;
+	}
+}
+```
+</details>
+
+---
+
+### `private float CalculateVelocity(float distance)`
+This function calculates the new velocity for a  `Car`
+
+<details class="source"><summary>Source code</summary>
+
+```c#
+private float CalculateVelocity(float distance){
+	int brakeDistance = 15;
+
+	if (distance < brakeDistance) {
+		Debug.DrawLine(this.rb.position, new Vector3(this.rb.position.x,10,this.rb.position.z), Color.red);
+		return this.rb.velocity.sqrMagnitude / 250 *.8F;
+	} else if (distance > 40 && this.rb.velocity.x > -this.road.maxSpeed) {
+		return -5F;
+	}
+	return 0F;
 }
 ```
 </details>
