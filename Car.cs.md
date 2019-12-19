@@ -70,7 +70,9 @@ void logCarSpeed() {
 ```
 </details>
 ---
+
 ### `void FixedUpdate()`
+
 Frame-rate independent  [MonoBehaviour.FixedUpdate](https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html)  message for physics calculations.
 [MonoBehaviour.FixedUpdate](https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html)  has the frequency of the physics system;
 
