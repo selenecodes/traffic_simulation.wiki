@@ -2,7 +2,7 @@
 ```python
 class  Car()
 ```
-Create an agent and set it up for Proximal Policy Optimization
+Create an agent and set it up for driving on the `Road`
 
 **Source Code:** [From Github with :heart: - Car.cs](https://github.com/selenecodes/traffic_simulation/blob/master/Assets/Scripts/Car.cs)
 
